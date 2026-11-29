@@ -1,0 +1,50 @@
+name: CI
+
+# Roda a pipeline a cada push ou pull request na branch principal
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build, testes e SonarQube Cloud
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código-fonte
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # histórico completo melhora a análise do Sonar
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements-dev.txt
+
+      - name: Rodar testes com cobertura
+        run: pytest --cov=app --cov-report=xml --cov-report=term
+
+      - name: Build da imagem Docker
+        run: docker build -t comparador-precos:${{ github.sha }} .
+
+      - name: Testar o container (smoke test)
+        run: |
+          docker run -d --name app-teste -p 8000:8000 comparador-precos:${{ github.sha }}
+          for i in $(seq 1 20); do
+            curl -fs http://localhost:8000/api/health && exit 0
+            sleep 2
+          done
+          docker logs app-teste
+          exit 1
+
+      - name: Análise do código com SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

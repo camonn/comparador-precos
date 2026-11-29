@@ -1,0 +1,91 @@
+:root {
+  --fundo: #f4f6f9;
+  --cartao: #ffffff;
+  --texto: #1d2433;
+  --sutil: #667085;
+  --borda: #e3e7ee;
+  --primaria: #2557d6;
+  --verde: #127a3e;
+  --verde-claro: #e3f5ea;
+  --vermelho: #b42318;
+  --vermelho-claro: #fdecea;
+  --azul-claro: #e8efff;
+  --cinza-claro: #f0f2f5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.topo { background: var(--primaria); color: #fff; padding: 20px 32px; }
+.topo h1 { margin: 0 0 4px; font-size: 1.5rem; }
+.topo p { margin: 0; opacity: .85; }
+
+.layout { display: grid; grid-template-columns: 300px 1fr; gap: 24px; padding: 24px 32px; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+.painel, .cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 20px; }
+.cartao + .cartao, .resumo + .cartao { margin-top: 20px; }
+h2 { margin: 0 0 12px; font-size: 1.15rem; }
+h3 { margin: 20px 0 10px; font-size: 1rem; }
+.sutil { color: var(--sutil); margin: 0; }
+.vazio { color: var(--sutil); }
+
+input[type="text"], input[type="file"] {
+  width: 100%; padding: 9px 10px; border: 1px solid var(--borda); border-radius: 6px; font: inherit;
+}
+button {
+  background: var(--primaria); color: #fff; border: 0; border-radius: 6px;
+  padding: 9px 16px; font: inherit; cursor: pointer;
+}
+button:hover { filter: brightness(1.08); }
+button.perigo { background: transparent; color: var(--vermelho); border: 1px solid var(--vermelho); }
+
+.linha { display: flex; gap: 8px; }
+.grade-form { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 12px; align-items: end; }
+.grade-form label { display: grid; gap: 4px; font-size: .9rem; color: var(--sutil); }
+@media (max-width: 860px) { .grade-form { grid-template-columns: 1fr; } }
+
+.lista { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; }
+.lista li {
+  padding: 10px 12px; border-radius: 6px; cursor: pointer; border: 1px solid transparent;
+}
+.lista li:hover { background: var(--cinza-claro); }
+.lista li.ativa { background: var(--azul-claro); border-color: var(--primaria); }
+.lista small { display: block; color: var(--sutil); }
+
+.titulo-analise { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.titulo-analise h2 { margin: 0; }
+
+.mensagem { min-height: 1.2em; margin: 10px 0 0; }
+.mensagem.erro { color: var(--vermelho); }
+.mensagem.ok { color: var(--verde); }
+
+.resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 20px; }
+.indicador { background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 14px 16px; }
+.indicador strong { display: block; font-size: 1.6rem; }
+.indicador.texto strong { font-size: 1.05rem; padding: 6px 0 4px; }
+.indicador span { color: var(--sutil); font-size: .85rem; }
+
+.legenda { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: 10px; border-bottom: 1px solid var(--borda); text-align: left; vertical-align: top; }
+th { background: var(--cinza-claro); font-weight: 600; white-space: nowrap; }
+td.numero, th.numero { text-align: right; white-space: nowrap; }
+td.melhor-celula { background: var(--verde-claro); }
+td.melhor-celula .valor { color: var(--verde); font-weight: 700; }
+.valor { display: block; }
+.vazio-celula { color: var(--sutil); }
+
+.selo { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 999px; margin-top: 4px; }
+.selo.subiu { background: var(--vermelho-claro); color: var(--vermelho); }
+.selo.baixou { background: var(--verde-claro); color: var(--verde); }
+.selo.manteve { background: var(--cinza-claro); color: var(--sutil); }
+.selo.novo { background: var(--azul-claro); color: var(--primaria); }
+.selo.melhor { background: var(--verde-claro); color: var(--verde); border: 1px solid var(--verde); }

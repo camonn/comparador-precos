@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparador de Preços de Fornecedores</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Comparador de Preços</h1>
+    <p>Envie as tabelas dos fornecedores e descubra o melhor preço de cada produto.</p>
+  </header>
+
+  <main class="layout">
+    <aside class="painel">
+      <h2>Análises</h2>
+      <form id="form-analise" class="linha">
+        <input id="nome-analise" type="text" placeholder="Ex.: Cotação dezembro" required maxlength="120">
+        <button type="submit">Criar</button>
+      </form>
+      <ul id="lista-analises" class="lista"></ul>
+    </aside>
+
+    <section class="conteudo">
+      <div id="vazio" class="cartao vazio">
+        Crie uma análise ao lado para começar. Cada análise é uma rodada de cotação;
+        a comparação de preços é sempre feita com a análise anterior.
+      </div>
+
+      <div id="detalhe" hidden>
+        <div class="cartao">
+          <div class="titulo-analise">
+            <h2 id="titulo-analise"></h2>
+            <button id="btn-excluir" class="perigo" type="button">Excluir análise</button>
+          </div>
+          <p id="info-anterior" class="sutil"></p>
+
+          <h3>Enviar tabela de fornecedor</h3>
+          <form id="form-arquivo" class="grade-form">
+            <label>Fornecedor
+              <input id="fornecedor" type="text" placeholder="Ex.: Fornecedor 1" required maxlength="120">
+            </label>
+            <label>Arquivo (PDF, XLSX ou CSV)
+              <input id="arquivo" type="file" accept=".pdf,.xlsx,.csv" required>
+            </label>
+            <button type="submit">Enviar</button>
+          </form>
+          <p id="mensagem" class="mensagem" role="status"></p>
+        </div>
+
+        <div id="resumo" class="resumo"></div>
+
+        <div class="cartao">
+          <h3>Comparativo</h3>
+          <div class="legenda">
+            <span class="selo melhor">Menor preço</span>
+            <span class="selo subiu">▲ Subiu</span>
+            <span class="selo baixou">▼ Baixou</span>
+            <span class="selo manteve">= Manteve</span>
+            <span class="selo novo">Novo</span>
+          </div>
+          <div class="rolagem">
+            <table id="tabela"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
