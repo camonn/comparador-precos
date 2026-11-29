@@ -27,7 +27,7 @@ jobs:
           cache-dependency-path: requirements-dev.lock
 
       - name: Instalar dependências
-        run: pip install --require-hashes --only-binary :all: -r requirements-dev.lock
+        run: 'pip install --require-hashes --only-binary :all: -r requirements-dev.lock'
 
       - name: Rodar testes com cobertura
         run: pytest --cov=app --cov-report=xml --cov-report=term
