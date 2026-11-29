@@ -84,15 +84,15 @@ function desenharResumo({ resumo, fornecedores }) {
 function desenharTabela({ fornecedores, produtos }) {
   const tabela = $("tabela");
   if (!produtos.length) {
-    tabela.innerHTML = `<tr><td class="vazio-celula">Nenhuma tabela enviada ainda nesta análise.</td></tr>`;
+    tabela.innerHTML = `<thead><tr><th scope="col">Produto</th></tr></thead><tbody><tr><td class="vazio-celula">Nenhuma tabela enviada ainda nesta análise.</td></tr></tbody>`;
     return;
   }
   const cabecalho = `
     <tr>
-      <th>Produto</th><th>Un.</th>
-      ${fornecedores.map((f) => `<th class="numero">${escapar(f)}</th>`).join("")}
-      <th>Melhor opção</th>
-      <th class="numero">Economia</th>
+      <th scope="col">Produto</th><th scope="col">Un.</th>
+      ${fornecedores.map((f) => `<th scope="col" class="numero">${escapar(f)}</th>`).join("")}
+      <th scope="col">Melhor opção</th>
+      <th scope="col" class="numero">Economia</th>
     </tr>`;
   const linhas = produtos.map((p) => {
     const colunas = fornecedores.map((f) => {
@@ -160,4 +160,6 @@ $("btn-excluir").addEventListener("click", async () => {
   await carregarAnalises();
 });
 
-carregarAnalises();
+carregarAnalises().catch((erro) => {
+  $("lista-analises").innerHTML = `<li>Erro ao carregar análises: ${escapar(erro.message)}</li>`;
+});

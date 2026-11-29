@@ -33,6 +33,10 @@ body {
 .cartao + .cartao, .resumo + .cartao { margin-top: 20px; }
 h2 { margin: 0 0 12px; font-size: 1.15rem; }
 h3 { margin: 20px 0 10px; font-size: 1rem; }
+.somente-leitor {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
 .sutil { color: var(--sutil); margin: 0; }
 .vazio { color: var(--sutil); }
 

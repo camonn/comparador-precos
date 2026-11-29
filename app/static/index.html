@@ -16,6 +16,7 @@
     <aside class="painel">
       <h2>Análises</h2>
       <form id="form-analise" class="linha">
+        <label for="nome-analise" class="somente-leitor">Nome da análise</label>
         <input id="nome-analise" type="text" placeholder="Ex.: Cotação dezembro" required maxlength="120">
         <button type="submit">Criar</button>
       </form>
@@ -31,7 +32,7 @@
       <div id="detalhe" hidden>
         <div class="cartao">
           <div class="titulo-analise">
-            <h2 id="titulo-analise"></h2>
+            <h2 id="titulo-analise">Análise</h2>
             <button id="btn-excluir" class="perigo" type="button">Excluir análise</button>
           </div>
           <p id="info-anterior" class="sutil"></p>
@@ -61,7 +62,9 @@
             <span class="selo novo">Novo</span>
           </div>
           <div class="rolagem">
-            <table id="tabela"></table>
+            <table id="tabela">
+              <thead><tr><th scope="col">Produto</th></tr></thead>
+            </table>
           </div>
         </div>
       </div>

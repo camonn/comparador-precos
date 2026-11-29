@@ -52,8 +52,11 @@ exemplos/        arquivos de fornecedores para testar
 Pré-requisito: Docker Desktop instalado e aberto.
 
 ```bash
+cp .env.example .env      # só na primeira vez (troque a senha no .env)
 docker compose up --build
 ```
+
+A senha do banco fica no `.env`, que não vai para o GitHub.
 
 Acesse <http://localhost:8000>. Para parar: `Ctrl+C` e depois `docker compose down`.
 Para apagar também os dados do banco: `docker compose down -v`.
@@ -72,11 +75,18 @@ Documentação automática da API: <http://localhost:8000/docs>
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    |    Linux/Mac: source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install --require-hashes --only-binary :all: -r requirements-dev.lock
 uvicorn app.main:app --reload
 ```
 
 Testes: `pytest --cov=app`
+
+## Dependências
+
+`requirements.txt` e `requirements-dev.txt` listam as bibliotecas usadas. Os arquivos
+`.lock` têm as versões exatas com hash (gerados com
+`uv pip compile requirements.txt --python-version 3.12 --generate-hashes -o requirements.lock`),
+então o Docker e a pipeline instalam sempre os mesmos pacotes, verificados.
 
 ## Pipeline de CI
 
